@@ -28,9 +28,11 @@ def callback(ch, method, properties, body):
 
     number_of_people = len(analyzed_image_result.boxes)
 
-    analyzed_image_result.save(filename="analyzed_images/" + body_parsed["id"] + "-" + str(number_of_people) + "." + extension)
+    filename = "analyzed_images/" + body_parsed["id"] + "-" + str(number_of_people) + "." + extension
 
-    print(" [x] Done")
+    analyzed_image_result.save(filename=filename)
+
+    print(" [x] Done. Filename: " + filename)
 
     ch.basic_ack(delivery_tag=method.delivery_tag)
 
