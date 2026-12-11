@@ -3,8 +3,8 @@ import os
 import requests
 
 
-IMAGE_COUNT = 1000
-API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000")
+IMAGE_COUNT = 100
+API_URL = "http://127.0.0.1:8000"
 IMAGE_URL = "https://picsum.photos/seed/{}/320/240"
 
 
@@ -32,7 +32,7 @@ def queue_images(image_count=IMAGE_COUNT, api_url=API_URL):
                 timeout=30,
             )
             response.raise_for_status()
-
+            print(f"Image number: {image_number}")
         print(f"All Queued")
 
 
