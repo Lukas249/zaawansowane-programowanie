@@ -1,9 +1,7 @@
-import os
-
 import requests
 
 
-IMAGE_COUNT = 100
+IMAGE_COUNT = 1000
 API_URL = "http://127.0.0.1:8000"
 IMAGE_URL = "https://picsum.photos/seed/{}/320/240"
 
